@@ -3,6 +3,11 @@
   "license": "proprietary",
   "type": "typo3-cms-extension",
   "description": "Magazine Style Images",
+  "authors": [
+    {
+      "name": "Julian Hofmann"
+    }
+  ],
   "require": {
     "typo3/cms-core": "^14.3",
     "typo3/cms-fluid-styled-content": "^14.3"
@@ -18,7 +23,11 @@
   },
   "extra": {
     "typo3/cms": {
-      "extension-key": "magstyleimages"
+      "extension-key": "magstyleimages",
+      "version": "2.0.0-alpha",
+      "Package": {
+        "providesPackages": {}
+      }
     }
   }
 }
