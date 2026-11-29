@@ -11,8 +11,8 @@ $EM_CONF['magstyleimages'] = [
     'author_company' => '',
     'constraints' => [
         'depends' => [
-            'typo3' => '13.4.0-13.99.99',
-            'fluid_styled_content' => '13.4.99-13.99.99',
+            'typo3' => '14.3.0-14.99.99',
+            'fluid_styled_content' => '14.3.0-14.99.99',
         ],
         'conflicts' => [],
         'suggests' => [],

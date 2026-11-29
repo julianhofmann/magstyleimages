@@ -3,9 +3,7 @@
 declare(strict_types=1);
 namespace Webenergy\Magstyleimages\ViewHelpers\Math;
 
-use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
-use TYPO3Fluid\Fluid\Core\ViewHelper\Traits\CompileWithContentArgumentAndRenderStatic;
 
 /**
  * Math: Round
@@ -16,8 +14,6 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\Traits\CompileWithContentArgumentAndRenderS
  */
 class RoundViewHelper extends AbstractViewHelper
 {
-    use CompileWithContentArgumentAndRenderStatic;
-
     public function initializeArguments(): void
     {
         parent::initializeArguments();
@@ -28,27 +24,23 @@ class RoundViewHelper extends AbstractViewHelper
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      */
-    public static function renderStatic(
-        array $arguments,
-        \Closure $renderChildrenClosure,
-        RenderingContextInterface $renderingContext
-    ): float|int {
-        $value = $renderChildrenClosure();
-        return static::calculateAction($value, $arguments);
+    public function render(): float|int
+    {
+        $value = $this->renderChildren();
+        return $this->calculate($value);
     }
 
     /**
      * @param float|int|string|iterable|array $value
-     * @param array $arguments
      * @return int|float
      */
-    protected static function calculateAction($value, array $arguments = []): int|float
+    protected function calculate($value): int|float
     {
         if (!is_scalar($value)) {
             return 0;
         }
 
         /** @var int|float|string $value */
-        return round((float)$value, $arguments['decimals']);
+        return round((float)$value, $this->arguments['decimals']);
     }
 }
