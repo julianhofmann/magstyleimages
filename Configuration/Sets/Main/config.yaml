@@ -1,0 +1,4 @@
+name: webenergy/magstyleimages
+label: Magazine Style Images
+dependencies:
+  - typo3/fluid-styled-content

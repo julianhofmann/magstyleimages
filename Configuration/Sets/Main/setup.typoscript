@@ -24,9 +24,9 @@ tt_content {
 
 lib.contentElement {
 	templateRootPaths {
-		23 = EXT:magstyleimages/Resources/Private/Templates/
+		33 = EXT:magstyleimages/Resources/Private/Templates/
 	}
 	partialRootPaths {
-		23 = EXT:magstyleimages/Resources/Private/Partials/
+		33 = EXT:magstyleimages/Resources/Private/Partials/
 	}
 }
